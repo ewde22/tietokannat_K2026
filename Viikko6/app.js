@@ -17,4 +17,27 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 
+app.use('/example',
+    function(req,res,next){
+        console.log('The example middleware called');
+        next();
+    }
+);
+
+app.get('/example', function(req, res) {
+    res.send('GET-metodi toimii');
+});
+
+app.get('/example/:name', function(req, res) {
+    res.send('Hello ' + req.params.name);
+});
+
+app.get('/example/:firstName/:lastName', function(req, res) {
+    res.send('Hello ' + req.params.firstName + ' ' + req.params.lastName);
+});
+
+app.post('/example', function(req, res) {
+    res.send(req.body);
+});
+
 module.exports = app;
